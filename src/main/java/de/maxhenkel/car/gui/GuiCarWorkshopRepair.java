@@ -12,7 +12,7 @@ import de.maxhenkel.corelib.math.MathUtils;
 import de.maxhenkel.tools.EntityTools;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -62,8 +62,11 @@ public class GuiCarWorkshopRepair extends ScreenBase<ContainerCarWorkshopRepair>
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
+
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
 
         // Titles
         guiGraphics.text(font, tile.getDisplayName().getVisualOrderText(), 8, 6, FONT_COLOR, false);
@@ -109,8 +112,8 @@ public class GuiCarWorkshopRepair extends ScreenBase<ContainerCarWorkshopRepair>
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         drawDamage(guiGraphics);
     }
 
@@ -127,7 +130,7 @@ public class GuiCarWorkshopRepair extends ScreenBase<ContainerCarWorkshopRepair>
         int scaled = (int) (72 * percent / 100);
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, i + 52, j + 81, 176, 0, scaled, 10, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, i + 52, j + 81, 176, 0, scaled, 10, 256, 256);
     }
 
     @Override

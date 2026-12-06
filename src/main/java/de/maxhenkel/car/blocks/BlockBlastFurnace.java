@@ -12,7 +12,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -24,7 +24,7 @@ import javax.annotation.Nullable;
 public class BlockBlastFurnace extends BlockGui<TileEntityBlastFurnace> {
 
     protected BlockBlastFurnace(Properties properties) {
-        super(properties, SoundType.METAL, 3F, 3F);
+        super(properties, BlockSoundSets.METAL, 3F, 3F);
     }
 
     @Nullable

@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -24,7 +24,7 @@ public class BlockCrank extends BlockBase {
     public static final VoxelShape SHAPE = Block.box(3.2D, 0D, 3.2D, 12.8D, 9.6D, 12.8D);
 
     public BlockCrank(Properties properties) {
-        super(properties.mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD));
+        super(properties.mapColor(MapColor.WOOD).strength(0.5F).sound(BlockSoundSets.WOOD));
         registerDefaultState(stateDefinition.any().setValue(CRANK_POS, 0));
     }
 

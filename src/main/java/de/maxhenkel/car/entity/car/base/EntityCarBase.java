@@ -207,7 +207,7 @@ public abstract class EntityCarBase extends EntityVehicleBase {
         if (Math.abs(speed) > 0.02F) {
             rotationSpeed = Mth.abs(getRotationModifier() / (float) Math.pow(speed, 2));
 
-            rotationSpeed = Mth.clamp(rotationSpeed, getMinRotationSpeed(), getMaxRotationSpeed());
+            rotationSpeed = Math.clamp(rotationSpeed, getMinRotationSpeed(), getMaxRotationSpeed());
         }
 
         deltaRotation = 0;

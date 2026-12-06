@@ -17,7 +17,7 @@ public class ContainerCar extends ContainerBase {
 
         for (int j = 0; j < numRows; j++) {
             for (int k = 0; k < 9; k++) {
-                addSlot(new Slot(car, k + j * 9, 8 + k * 18, 98 + j * 18));
+                addSlot(new Slot(car, k + j * 9, 8 + k * 18, 98 + j * 18, Slot.Section.CONTAINER));
             }
         }
 

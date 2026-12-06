@@ -10,16 +10,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class FluidGlycerin extends CarFluidSource {
+public class FluidGlycerin extends CarFluid {
 
     protected FluidGlycerin() {
-        super(new Properties(
-                () -> ModFluids.GLYCERIN_TYPE.get(),
-                () -> ModFluids.GLYCERIN.get(),
-                () -> ModFluids.GLYCERIN_FLOWING.get())
-                .block(() -> ModBlocks.GLYCERIN.get())
-                .bucket(() -> ModItems.GLYCERIN_BUCKET.get())
-        );
+        super("block.car.glycerin", ModItems.GLYCERIN_BUCKET.key(), ModBlocks.GLYCERIN);
     }
 
     @Override

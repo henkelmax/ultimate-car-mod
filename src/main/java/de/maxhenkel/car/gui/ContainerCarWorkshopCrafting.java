@@ -18,7 +18,7 @@ public class ContainerCarWorkshopCrafting extends ContainerBase {
 
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 5; x++) {
-                this.addSlot(new Slot(tile, x + y * 5, 8 + x * 18, 73 + y * 18));
+                this.addSlot(new Slot(tile, x + y * 5, 8 + x * 18, 73 + y * 18, Slot.Section.CONTAINER));
             }
         }
 

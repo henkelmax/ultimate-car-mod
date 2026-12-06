@@ -4,7 +4,7 @@ import de.maxhenkel.car.CarMod;
 import de.maxhenkel.car.blocks.tileentity.TileEntityGenerator;
 import de.maxhenkel.corelib.inventory.ScreenBase;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -27,8 +27,11 @@ public class GuiGenerator extends ScreenBase<ContainerGenerator> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
+
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
 
         // Title
         guiGraphics.text(font, playerInv.getDisplayName().getVisualOrderText(), 8, this.imageHeight - 96 + 2, FONT_COLOR, false);
@@ -52,8 +55,8 @@ public class GuiGenerator extends ScreenBase<ContainerGenerator> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         drawEnergy(guiGraphics);
         drawFluid(guiGraphics);
     }
@@ -71,7 +74,7 @@ public class GuiGenerator extends ScreenBase<ContainerGenerator> {
         int scHeight = (int) (texH * (1 - perc));
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
     }
 
     public void drawFluid(GuiGraphicsExtractor guiGraphics) {
@@ -87,7 +90,7 @@ public class GuiGenerator extends ScreenBase<ContainerGenerator> {
         int scHeight = (int) (texH * (1 - perc));
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
     }
 
     public float getEnergy() {

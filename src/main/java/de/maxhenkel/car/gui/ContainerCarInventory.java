@@ -17,7 +17,7 @@ public class ContainerCarInventory extends ContainerBase {
 
         for (int x = 0; x < rows; x++) {
             for (int y = 0; y < 9; y++) {
-                addSlot(new Slot(car.getExternalInventory(), y + x * 9, 8 + y * 18, 18 + x * 18));
+                addSlot(new Slot(car.getExternalInventory(), y + x * 9, 8 + y * 18, 18 + x * 18, Slot.Section.CONTAINER));
             }
         }
 

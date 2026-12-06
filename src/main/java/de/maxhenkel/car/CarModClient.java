@@ -14,9 +14,10 @@ import de.maxhenkel.car.fluids.ModFluidModels;
 import de.maxhenkel.car.fluids.ModFluids;
 import de.maxhenkel.car.gui.*;
 import de.maxhenkel.corelib.client.obj.OBJModel;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -26,14 +27,19 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import org.lwjgl.sdl.SDLScancode;
 
 @Mod(value = CarMod.MODID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = CarMod.MODID, value = Dist.CLIENT)
 public class CarModClient {
+
+    private static final DeferredClientRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = new DeferredClientRegister.BlockEntityRenderers(CarMod.MODID);
+    private static final DeferredClientRegister.EntityRenderers ENTITY_RENDERERS = new DeferredClientRegister.EntityRenderers(CarMod.MODID);
+    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(CarMod.MODID);
+    private static final DeferredRegister<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> SPECIAL_MODEL_RENDERERS = DeferredRegister.create(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, CarMod.MODID);
 
     public static KeyMapping.Category KEY_CATEGORY_CAR;
 
@@ -49,21 +55,43 @@ public class CarModClient {
 
     public CarModClient(IEventBus eventBus) {
         OBJModel.registerRenderPipeline(eventBus);
+        BLOCK_ENTITY_RENDERERS.register(eventBus);
+        ENTITY_RENDERERS.register(eventBus);
+        MENU_SCREENS.register(eventBus);
+        SPECIAL_MODEL_RENDERERS.register(eventBus);
+
+        SPECIAL_MODEL_RENDERERS.register("tank", () -> TankSpecialRenderer.Unbaked.MAP_CODEC);
+
+        BLOCK_ENTITY_RENDERERS.registerRenderer(CarMod.GAS_STATION_TILE_ENTITY_TYPE, TileentitySpecialRendererGasStation::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(CarMod.SPLIT_TANK_TILE_ENTITY_TYPE, TileEntitySpecialRendererSplitTank::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(CarMod.TANK_TILE_ENTITY_TYPE, c -> new TileEntitySpecialRendererTank(c.entityModelSet()));
+        BLOCK_ENTITY_RENDERERS.registerRenderer(CarMod.SIGN_TILE_ENTITY_TYPE, TileEntitySpecialRendererSign::new);
+
+        ENTITY_RENDERERS.registerRenderer(CarMod.CAR_ENTITY_TYPE, GenericCarModel::new);
+
+        MENU_SCREENS.<ContainerBackmixReactor, GuiBackmixReactor>registerScreen(CarMod.BACKMIX_REACTOR_CONTAINER_TYPE, GuiBackmixReactor::new);
+        MENU_SCREENS.<ContainerBlastFurnace, GuiBlastFurnace>registerScreen(CarMod.BLAST_FURNACE_CONTAINER_TYPE, GuiBlastFurnace::new);
+        MENU_SCREENS.<ContainerCar, GuiCar>registerScreen(CarMod.CAR_CONTAINER_TYPE, GuiCar::new);
+        MENU_SCREENS.<ContainerCarInventory, GuiCarInventory>registerScreen(CarMod.CAR_INVENTORY_CONTAINER_TYPE, GuiCarInventory::new);
+        MENU_SCREENS.<ContainerCarWorkshopCrafting, GuiCarWorkshopCrafting>registerScreen(CarMod.CAR_WORKSHOP_CRAFTING_CONTAINER_TYPE, GuiCarWorkshopCrafting::new);
+        MENU_SCREENS.<ContainerCarWorkshopRepair, GuiCarWorkshopRepair>registerScreen(CarMod.CAR_WORKSHOP_REPAIR_CONTAINER_TYPE, GuiCarWorkshopRepair::new);
+        MENU_SCREENS.<ContainerFluidExtractor, GuiFluidExtractor>registerScreen(CarMod.FLUID_EXTRACTOR_CONTAINER_TYPE, GuiFluidExtractor::new);
+        MENU_SCREENS.<ContainerGasStation, GuiGasStation>registerScreen(CarMod.GAS_STATION_CONTAINER_TYPE, GuiGasStation::new);
+        MENU_SCREENS.<ContainerGasStationAdmin, GuiGasStationAdmin>registerScreen(CarMod.GAS_STATION_ADMIN_CONTAINER_TYPE, GuiGasStationAdmin::new);
+        MENU_SCREENS.<ContainerGenerator, GuiGenerator>registerScreen(CarMod.GENERATOR_CONTAINER_TYPE, GuiGenerator::new);
+        MENU_SCREENS.<ContainerLicensePlate, GuiLicensePlate>registerScreen(CarMod.LICENSE_PLATE_CONTAINER_TYPE, GuiLicensePlate::new);
+        MENU_SCREENS.<ContainerOilMill, GuiOilMill>registerScreen(CarMod.OIL_MILL_CONTAINER_TYPE, GuiOilMill::new);
+        MENU_SCREENS.<ContainerPainter, GuiPainter>registerScreen(CarMod.PAINTER_CONTAINER_TYPE, GuiPainter::new);
+        MENU_SCREENS.<ContainerSign, GuiSign>registerScreen(CarMod.SIGN_CONTAINER_TYPE, GuiSign::new);
+        MENU_SCREENS.<ContainerSplitTank, GuiSplitTank>registerScreen(CarMod.SPLIT_TANK_CONTAINER_TYPE, GuiSplitTank::new);
     }
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-        BlockEntityRenderers.register(CarMod.GAS_STATION_TILE_ENTITY_TYPE.get(), TileentitySpecialRendererGasStation::new);
-        BlockEntityRenderers.register(CarMod.SPLIT_TANK_TILE_ENTITY_TYPE.get(), TileEntitySpecialRendererSplitTank::new);
-        BlockEntityRenderers.register(CarMod.TANK_TILE_ENTITY_TYPE.get(), c -> new TileEntitySpecialRendererTank(c.entityModelSet()));
-        BlockEntityRenderers.register(CarMod.SIGN_TILE_ENTITY_TYPE.get(), TileEntitySpecialRendererSign::new);
-
         NeoForge.EVENT_BUS.register(new RenderEvents());
         NeoForge.EVENT_BUS.register(new SoundEvents());
         NeoForge.EVENT_BUS.register(new KeyEvents());
         NeoForge.EVENT_BUS.register(new PlayerEvents());
-
-        EntityRenderers.register(CarMod.CAR_ENTITY_TYPE.get(), GenericCarModel::new);
     }
 
     @SubscribeEvent
@@ -91,41 +119,12 @@ public class CarModClient {
     }
 
     @SubscribeEvent
-    static void onRegisterScreens(RegisterMenuScreensEvent containers) {
-        containers.<ContainerBackmixReactor, GuiBackmixReactor>register(CarMod.BACKMIX_REACTOR_CONTAINER_TYPE.get(), GuiBackmixReactor::new);
-        containers.<ContainerBlastFurnace, GuiBlastFurnace>register(CarMod.BLAST_FURNACE_CONTAINER_TYPE.get(), GuiBlastFurnace::new);
-        containers.<ContainerCar, GuiCar>register(CarMod.CAR_CONTAINER_TYPE.get(), GuiCar::new);
-        containers.<ContainerCarInventory, GuiCarInventory>register(CarMod.CAR_INVENTORY_CONTAINER_TYPE.get(), GuiCarInventory::new);
-        containers.<ContainerCarWorkshopCrafting, GuiCarWorkshopCrafting>register(CarMod.CAR_WORKSHOP_CRAFTING_CONTAINER_TYPE.get(), GuiCarWorkshopCrafting::new);
-        containers.<ContainerCarWorkshopRepair, GuiCarWorkshopRepair>register(CarMod.CAR_WORKSHOP_REPAIR_CONTAINER_TYPE.get(), GuiCarWorkshopRepair::new);
-        containers.<ContainerFluidExtractor, GuiFluidExtractor>register(CarMod.FLUID_EXTRACTOR_CONTAINER_TYPE.get(), GuiFluidExtractor::new);
-        containers.<ContainerGasStation, GuiGasStation>register(CarMod.GAS_STATION_CONTAINER_TYPE.get(), GuiGasStation::new);
-        containers.<ContainerGasStationAdmin, GuiGasStationAdmin>register(CarMod.GAS_STATION_ADMIN_CONTAINER_TYPE.get(), GuiGasStationAdmin::new);
-        containers.<ContainerGenerator, GuiGenerator>register(CarMod.GENERATOR_CONTAINER_TYPE.get(), GuiGenerator::new);
-        containers.<ContainerLicensePlate, GuiLicensePlate>register(CarMod.LICENSE_PLATE_CONTAINER_TYPE.get(), GuiLicensePlate::new);
-        containers.<ContainerOilMill, GuiOilMill>register(CarMod.OIL_MILL_CONTAINER_TYPE.get(), GuiOilMill::new);
-        containers.<ContainerPainter, GuiPainter>register(CarMod.PAINTER_CONTAINER_TYPE.get(), GuiPainter::new);
-        containers.<ContainerSign, GuiSign>register(CarMod.SIGN_CONTAINER_TYPE.get(), GuiSign::new);
-        containers.<ContainerSplitTank, GuiSplitTank>register(CarMod.SPLIT_TANK_CONTAINER_TYPE.get(), GuiSplitTank::new);
-    }
-
-    @SubscribeEvent
-    static void registerItemModels(RegisterSpecialModelRendererEvent event) {
-        event.register(Identifier.fromNamespaceAndPath(CarMod.MODID, "tank"), TankSpecialRenderer.Unbaked.MAP_CODEC);
-    }
-
-    @SubscribeEvent
     static void registerFluidModels(RegisterFluidModelsEvent event) {
-        event.register(ModFluidModels.CANOLA_OIL_MODEL, ModFluids.CANOLA_OIL.get());
-        event.register(ModFluidModels.CANOLA_OIL_MODEL, ModFluids.CANOLA_OIL_FLOWING.get());
-        event.register(ModFluidModels.METHANOL_MODEL, ModFluids.METHANOL.get());
-        event.register(ModFluidModels.METHANOL_MODEL, ModFluids.METHANOL_FLOWING.get());
-        event.register(ModFluidModels.CANOLA_METHANOL_MIX_MODEL, ModFluids.CANOLA_METHANOL_MIX.get());
-        event.register(ModFluidModels.CANOLA_METHANOL_MIX_MODEL, ModFluids.CANOLA_METHANOL_MIX_FLOWING.get());
-        event.register(ModFluidModels.GLYCERIN_MODEL, ModFluids.GLYCERIN.get());
-        event.register(ModFluidModels.GLYCERIN_MODEL, ModFluids.GLYCERIN_FLOWING.get());
-        event.register(ModFluidModels.BIO_DIESEL_MODEL, ModFluids.BIO_DIESEL.get());
-        event.register(ModFluidModels.BIO_DIESEL_MODEL, ModFluids.BIO_DIESEL_FLOWING.get());
+        event.register(ModFluids.CANOLA_OIL, ModFluidModels.CANOLA_OIL_MODEL);
+        event.register(ModFluids.METHANOL, ModFluidModels.METHANOL_MODEL);
+        event.register(ModFluids.CANOLA_METHANOL_MIX, ModFluidModels.CANOLA_METHANOL_MIX_MODEL);
+        event.register(ModFluids.GLYCERIN, ModFluidModels.GLYCERIN_MODEL);
+        event.register(ModFluids.BIO_DIESEL, ModFluidModels.BIO_DIESEL_MODEL);
     }
 
 }

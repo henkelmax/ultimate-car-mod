@@ -14,7 +14,7 @@ public class ContainerGasStation extends ContainerBase {
         this.gasStation = gasStation;
 
         addSlot(new SlotPresent(gasStation.getTradingInventory().getItem(0), 18, 99));
-        addSlot(new Slot(gasStation.getTradingInventory(), 1, 38, 99));
+        addSlot(new Slot(gasStation.getTradingInventory(), 1, 38, 99, Slot.Section.INPUT));
 
         addPlayerInventorySlots();
     }

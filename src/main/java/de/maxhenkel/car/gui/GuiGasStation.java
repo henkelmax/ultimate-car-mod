@@ -55,8 +55,8 @@ public class GuiGasStation extends ScreenBase<ContainerGasStation> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         // buttons
         buttonStart.active = !gasStation.isFueling();
         buttonStop.active = gasStation.isFueling();
@@ -80,8 +80,11 @@ public class GuiGasStation extends ScreenBase<ContainerGasStation> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
+
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
 
         ItemStack stack = gasStation.getTradingInventory().getItem(0);
 

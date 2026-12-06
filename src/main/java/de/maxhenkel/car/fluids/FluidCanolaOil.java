@@ -7,16 +7,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class FluidCanolaOil extends CarFluidSource {
+public class FluidCanolaOil extends CarFluid {
 
     protected FluidCanolaOil() {
-        super(new Properties(
-                () -> ModFluids.CANOLA_OIL_TYPE.get(),
-                () -> ModFluids.CANOLA_OIL.get(),
-                () -> ModFluids.CANOLA_OIL_FLOWING.get())
-                .block(() -> ModBlocks.CANOLA_OIL.get())
-                .bucket(() -> ModItems.CANOLA_OIL_BUCKET.get())
-        );
+        super("block.car.canola_oil", ModItems.CANOLA_OIL_BUCKET.key(), ModBlocks.CANOLA_OIL);
     }
 
     @Override

@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -29,7 +29,7 @@ import javax.annotation.Nullable;
 public class BlockGenerator extends BlockGui<TileEntityGenerator> {
 
     protected BlockGenerator(Properties properties) {
-        super(properties.mapColor(MapColor.METAL).strength(3F, 3F).sound(SoundType.STONE).noOcclusion());
+        super(properties.mapColor(MapColor.METAL).strength(3F, 3F).sound(BlockSoundSets.STONE).noOcclusion());
     }
 
     @Nullable

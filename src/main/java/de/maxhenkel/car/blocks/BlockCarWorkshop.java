@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -31,7 +31,7 @@ public class BlockCarWorkshop extends BlockBase implements EntityBlock {
     public static final BooleanProperty VALID = BooleanProperty.create("valid");
 
     protected BlockCarWorkshop(Properties properties) {
-        super(properties.mapColor(MapColor.METAL).strength(3F).sound(SoundType.METAL));
+        super(properties.mapColor(MapColor.METAL).strength(3F).sound(BlockSoundSets.METAL));
         this.registerDefaultState(stateDefinition.any().setValue(VALID, false));
     }
 

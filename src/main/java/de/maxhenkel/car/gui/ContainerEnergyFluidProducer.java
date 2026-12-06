@@ -13,7 +13,7 @@ public abstract class ContainerEnergyFluidProducer extends ContainerBase {
         super(containerType, id, playerInv, tile);
         this.tile = tile;
 
-        this.addSlot(new Slot(inventory, 0, 56, 34));
+        this.addSlot(new Slot(inventory, 0, 56, 34, Slot.Section.INPUT));
         this.addSlot(new SlotResult(inventory, 1, 116, 35));
 
         addPlayerInventorySlots();

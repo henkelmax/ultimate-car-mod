@@ -8,6 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -33,7 +34,7 @@ public class BlockFluidPipe extends BlockBase implements SimpleWaterloggedBlock 
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     public BlockFluidPipe(Properties properties) {
-        super(properties.mapColor(MapColor.METAL).strength(0.25F).sound(SoundType.METAL));
+        super(properties.mapColor(MapColor.METAL).strength(0.25F).sound(BlockSoundSets.METAL));
 
         registerDefaultState(stateDefinition.any()
                 .setValue(UP, false)
@@ -164,7 +165,7 @@ public class BlockFluidPipe extends BlockBase implements SimpleWaterloggedBlock 
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

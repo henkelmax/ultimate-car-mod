@@ -22,8 +22,8 @@ public class GuiCarInventory extends ScreenBase<ContainerCarInventory> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.text(font, car.getDisplayName().getVisualOrderText(), 8, 6, FONT_COLOR, false);
         guiGraphics.text(font, playerInventory.getDisplayName().getVisualOrderText(), 8, imageHeight - 96 + 3, FONT_COLOR, false);
     }

@@ -5,6 +5,7 @@ import de.maxhenkel.car.blocks.tileentity.TileEntityCarWorkshop;
 import de.maxhenkel.car.items.ModItems;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 
 public class ContainerCarWorkshopRepair extends ContainerBase {
 
@@ -16,9 +17,9 @@ public class ContainerCarWorkshopRepair extends ContainerBase {
         this.playerInventory = playerInventory;
         this.tile = tile;
 
-        this.addSlot(new SlotOneItem(tile.getRepairInventory(), 0, 50, 61, ModItems.SCREW_DRIVER.get()));
-        this.addSlot(new SlotOneItem(tile.getRepairInventory(), 1, 80, 61, ModItems.WRENCH.get()));
-        this.addSlot(new SlotOneItem(tile.getRepairInventory(), 2, 110, 61, ModItems.HAMMER.get()));
+        this.addSlot(new SlotOneItem(tile.getRepairInventory(), 0, 50, 61, Slot.Section.INPUT, ModItems.SCREW_DRIVER.get()));
+        this.addSlot(new SlotOneItem(tile.getRepairInventory(), 1, 80, 61, Slot.Section.INPUT, ModItems.WRENCH.get()));
+        this.addSlot(new SlotOneItem(tile.getRepairInventory(), 2, 110, 61, Slot.Section.INPUT, ModItems.HAMMER.get()));
 
         addPlayerInventorySlots();
     }

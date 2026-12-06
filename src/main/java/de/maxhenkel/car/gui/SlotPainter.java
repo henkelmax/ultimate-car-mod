@@ -15,7 +15,7 @@ public class SlotPainter extends Slot {
     private int index;
 
     public SlotPainter(Player player, Container inventoryIn, int index, int xPosition, int yPosition) {
-        super(inventoryIn, index, xPosition, yPosition);
+        super(inventoryIn, index, xPosition, yPosition, Section.CONTAINER);
         this.player = player;
         this.index = index;
     }

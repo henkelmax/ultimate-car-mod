@@ -3,7 +3,7 @@ package de.maxhenkel.car.gui;
 import de.maxhenkel.car.blocks.tileentity.TileEntityEnergyFluidProducer;
 import de.maxhenkel.corelib.inventory.ScreenBase;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -34,8 +34,11 @@ public abstract class GuiEnergyFluidProducer<T extends ContainerEnergyFluidProdu
     public abstract String getUnlocalizedTooltipLiquid();
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
+
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
 
         // Titles
         guiGraphics.text(font, getTitle().getVisualOrderText(), 38, 6, FONT_COLOR, false);
@@ -79,7 +82,7 @@ public abstract class GuiEnergyFluidProducer<T extends ContainerEnergyFluidProdu
         int scHeight = (int) (texH * (1F - perc));
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
     }
 
     public void drawFluid(GuiGraphicsExtractor guiGraphics) {
@@ -95,7 +98,7 @@ public abstract class GuiEnergyFluidProducer<T extends ContainerEnergyFluidProdu
         int scHeight = (int) (texH * (1F - perc));
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
     }
 
     public void drawProgress(GuiGraphicsExtractor guiGraphics) {
@@ -111,7 +114,7 @@ public abstract class GuiEnergyFluidProducer<T extends ContainerEnergyFluidProdu
         int scWidth = (int) (texW * perc);
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + targetX, j + targetY, texX, texY, scWidth, texH, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + targetX, j + targetY, texX, texY, scWidth, texH, 256, 256);
     }
 
     public float getEnergy() {
@@ -130,8 +133,8 @@ public abstract class GuiEnergyFluidProducer<T extends ContainerEnergyFluidProdu
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         drawEnergy(guiGraphics);
         drawFluid(guiGraphics);
         drawProgress(guiGraphics);

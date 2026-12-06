@@ -10,16 +10,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class FluidBioDiesel extends CarFluidSource {
+public class FluidBioDiesel extends CarFluid {
 
     protected FluidBioDiesel() {
-        super(new Properties(
-                () -> ModFluids.BIO_DIESEL_TYPE.get(),
-                () -> ModFluids.BIO_DIESEL.get(),
-                () -> ModFluids.BIO_DIESEL_FLOWING.get())
-                .block(() -> ModBlocks.BIO_DIESEL.get())
-                .bucket(() -> ModItems.BIO_DIESEL_BUCKET.get())
-        );
+        super("block.car.bio_diesel", ModItems.BIO_DIESEL_BUCKET.key(), ModBlocks.BIO_DIESEL);
     }
 
     @Override

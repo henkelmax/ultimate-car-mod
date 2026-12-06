@@ -14,7 +14,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -45,7 +45,7 @@ public class BlockGuardRail extends BlockBase implements SimpleWaterloggedBlock 
     private static final VoxelShape SHAPE = Block.box(7.5D, 0D, 7.5D, 8.5D, 16D, 8.5D);
 
     public BlockGuardRail(Properties properties) {
-        super(properties.mapColor(MapColor.METAL).strength(2F).sound(SoundType.LANTERN).noOcclusion());
+        super(properties.mapColor(MapColor.METAL).strength(2F).sound(BlockSoundSets.LANTERN).noOcclusion());
 
         registerDefaultState(stateDefinition
                 .any()
@@ -115,7 +115,7 @@ public class BlockGuardRail extends BlockBase implements SimpleWaterloggedBlock 
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

@@ -9,8 +9,8 @@ public class SlotOneItem extends Slot {
 
     private Item item;
 
-    public SlotOneItem(Container inventoryIn, int index, int xPosition, int yPosition, Item item) {
-        super(inventoryIn, index, xPosition, yPosition);
+    public SlotOneItem(Container inventoryIn, int index, int xPosition, int yPosition, Section section, Item item) {
+        super(inventoryIn, index, xPosition, yPosition, section);
         this.item = item;
     }
 

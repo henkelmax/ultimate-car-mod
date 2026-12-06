@@ -14,6 +14,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -54,7 +55,7 @@ public class BlockGasStationTop extends BlockBase {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public BlockGasStationTop(Properties properties) {
-        super(properties.mapColor(MapColor.METAL).strength(4F).sound(SoundType.METAL).pushReaction(PushReaction.IMMOVEABLE));
+        super(properties.mapColor(MapColor.METAL).strength(4F).sound(BlockSoundSets.METAL).pushReaction(PushReaction.IMMOVEABLE));
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

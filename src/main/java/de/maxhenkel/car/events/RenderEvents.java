@@ -7,9 +7,8 @@ import de.maxhenkel.corelib.math.MathUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -65,16 +64,16 @@ public class RenderEvents {
     }
 
     public static void renderFuelBar(GuiGraphicsExtractor guiGraphics, float percent) {
-        percent = Mth.clamp(percent, 0F, 1F);
+        percent = Math.clamp(percent, 0F, 1F);
         int x = mc.getWindow().getGuiScaledWidth() / 2 - 91;
 
         int k = mc.getWindow().getGuiScaledHeight() - 32 + 3;
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, x, k, 182, 5);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, x, k, 182, 5);
 
         int j = (int) (percent * 182F);
 
         if (j > 0) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_PROGRESS_SPRITE, 182, 5, 0, 0, x, k, j, 5);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_PROGRESS_SPRITE, 182, 5, 0, 0, x, k, j, 5);
         }
     }
 

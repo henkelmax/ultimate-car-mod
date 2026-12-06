@@ -12,7 +12,7 @@ public class SlotPresent extends Slot {
     private final ItemStack stack;
 
     public SlotPresent(ItemStack s, int xPosition, int yPosition) {
-        super(new SimpleContainer(1), 0, xPosition, yPosition);
+        super(new SimpleContainer(1), 0, xPosition, yPosition, Section.RESULT);
         this.stack = s.copy();
         stack.set(CarMod.TRADING_ITEM_DATA_COMPONENT, Unit.INSTANCE);
     }

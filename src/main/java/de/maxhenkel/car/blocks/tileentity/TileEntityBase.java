@@ -4,7 +4,7 @@ import de.maxhenkel.car.net.MessageSyncTileEntity;
 import de.maxhenkel.corelib.codec.CodecUtils;
 import de.maxhenkel.corelib.codec.ValueInputOutputUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -56,7 +56,7 @@ public abstract class TileEntityBase extends BlockEntity implements Nameable {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         TagValueOutput valueOutput = ValueInputOutputUtils.createValueOutput(this, provider);
         saveAdditional(valueOutput);
         return ValueInputOutputUtils.toTag(valueOutput);

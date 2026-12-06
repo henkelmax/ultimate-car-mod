@@ -74,8 +74,8 @@ public class GuiGasStationAdmin extends ScreenBase<ContainerGasStationAdmin> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
 
         guiGraphics.centeredText(font, Component.translatable("gui.gas_station").getString(), imageWidth / 2, 5, TITLE_COLOR);
 

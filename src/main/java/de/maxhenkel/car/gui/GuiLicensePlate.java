@@ -72,8 +72,8 @@ public class GuiLicensePlate extends ScreenBase<ContainerLicensePlate> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.centeredText(font, containerLicensePlate.getLicensePlate().getHoverName().getString(), imageWidth / 2, 5, 0xFFFFFFFF);
     }
 

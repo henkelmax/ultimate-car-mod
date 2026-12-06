@@ -1,8 +1,10 @@
 package de.maxhenkel.car.blocks;
 
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -15,8 +17,8 @@ public abstract class BlockOrientableHorizontal extends BlockBase implements Ent
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
-    public BlockOrientableHorizontal(Properties properties, MapColor color, SoundType soundType, float hardness, float resistance) {
-        super(properties.mapColor(color).strength(hardness, resistance).sound(soundType));
+    public BlockOrientableHorizontal(Properties properties, MapColor color, ResourceKey<BlockSoundSet> blockSoundSet, float hardness, float resistance) {
+        super(properties.mapColor(color).strength(hardness, resistance).sound(blockSoundSet));
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

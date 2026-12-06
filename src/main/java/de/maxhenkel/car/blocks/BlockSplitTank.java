@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -34,7 +34,7 @@ import javax.annotation.Nullable;
 public class BlockSplitTank extends BlockBase implements EntityBlock {
 
     protected BlockSplitTank(Properties properties) {
-        super(properties.mapColor(MapColor.METAL).strength(3F).sound(SoundType.STONE).noOcclusion());
+        super(properties.mapColor(MapColor.METAL).strength(3F).sound(BlockSoundSets.STONE).noOcclusion());
     }
 
     @Nullable

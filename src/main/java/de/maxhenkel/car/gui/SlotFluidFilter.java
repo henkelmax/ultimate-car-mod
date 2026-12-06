@@ -16,7 +16,7 @@ public class SlotFluidFilter extends Slot {
     private int index;
 
     public SlotFluidFilter(Container inv, int index, int xPosition, int yPosition, TileEntityFluidExtractor tile) {
-        super(inv, index, xPosition, yPosition);
+        super(inv, index, xPosition, yPosition, Section.INPUT);
         this.tile = tile;
         this.index = index;
 
@@ -54,13 +54,13 @@ public class SlotFluidFilter extends Slot {
 
         tile.setFilter(stack);
 
-        Item i = fluidStack.getFluid().getBucket();
+        ItemStack i = fluidStack.getFluid().getBucket(fluidStack);
 
-        if (i == null) {
+        if (i.isEmpty()) {
             container.setItem(index, stack.copy());
             setChanged();
         } else {
-            container.setItem(index, new ItemStack(i));
+            container.setItem(index, i);
             setChanged();
         }
     }

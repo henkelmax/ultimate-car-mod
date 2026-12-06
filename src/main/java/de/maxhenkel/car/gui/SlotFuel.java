@@ -19,7 +19,7 @@ public class SlotFuel extends Slot {
     private Player player;
 
     public SlotFuel(EntityCarFuelBase car, int index, int xPosition, int yPosition, Player player) {
-        super(new SimpleContainer(1), index, xPosition, yPosition);
+        super(new SimpleContainer(1), index, xPosition, yPosition, Section.FUEL);
         this.car = car;
         this.player = player;
     }

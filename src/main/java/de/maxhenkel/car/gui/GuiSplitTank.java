@@ -4,7 +4,7 @@ import de.maxhenkel.car.CarMod;
 import de.maxhenkel.car.blocks.tileentity.TileEntitySplitTank;
 import de.maxhenkel.corelib.inventory.ScreenBase;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -27,8 +27,11 @@ public class GuiSplitTank extends ScreenBase<ContainerSplitTank> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
+
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
 
         // Title
         guiGraphics.text(font, playerInv.getDisplayName().getVisualOrderText(), 8, this.imageHeight - 96 + 2, FONT_COLOR, false);
@@ -67,8 +70,8 @@ public class GuiSplitTank extends ScreenBase<ContainerSplitTank> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         drawProgress(guiGraphics);
         drawMix(guiGraphics);
         drawBioDiesel(guiGraphics);
@@ -88,7 +91,7 @@ public class GuiSplitTank extends ScreenBase<ContainerSplitTank> {
         int scHeight = (int) (texH * (1 - perc));
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
     }
 
     public void drawBioDiesel(GuiGraphicsExtractor guiGraphics) {
@@ -104,7 +107,7 @@ public class GuiSplitTank extends ScreenBase<ContainerSplitTank> {
         int scHeight = (int) (texH * (1 - perc));
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
     }
 
     public void drawMix(GuiGraphicsExtractor guiGraphics) {
@@ -120,7 +123,7 @@ public class GuiSplitTank extends ScreenBase<ContainerSplitTank> {
         int scHeight = (int) (texH * (1 - perc));
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + targetX, j + targetY + scHeight, texX, texY + scHeight, texW, texH - scHeight, 256, 256);
     }
 
     public void drawProgress(GuiGraphicsExtractor guiGraphics) {
@@ -136,7 +139,7 @@ public class GuiSplitTank extends ScreenBase<ContainerSplitTank> {
         int scWidth = (int) (texW * perc);
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + targetX, j + targetY, texX, texY, scWidth, texH, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + targetX, j + targetY, texX, texY, scWidth, texH, 256, 256);
     }
 
     public float getMix() {

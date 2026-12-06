@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class BlockSplitTankTop extends BlockBase {
 
     public BlockSplitTankTop(Properties properties) {
-        super(properties.mapColor(MapColor.METAL).strength(3F).sound(SoundType.STONE).pushReaction(PushReaction.IMMOVEABLE));
+        super(properties.mapColor(MapColor.METAL).strength(3F).sound(BlockSoundSets.STONE).pushReaction(PushReaction.IMMOVEABLE));
     }
 
     @Override

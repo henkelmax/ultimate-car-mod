@@ -5,7 +5,7 @@ import de.maxhenkel.car.entity.car.base.EntityCarInventoryBase;
 import de.maxhenkel.corelib.inventory.ScreenBase;
 import de.maxhenkel.corelib.math.MathUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,8 +24,8 @@ public class GuiCar extends ScreenBase<ContainerCar> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
 
         //Titles
         guiGraphics.text(font, car.getDisplayName().getVisualOrderText(), 7, 87, FONT_COLOR, false);
@@ -92,8 +92,8 @@ public class GuiCar extends ScreenBase<ContainerCar> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         drawFuel(guiGraphics, getFuelPercent());
         drawDamage(guiGraphics, 100F - getDamagePercent());
         drawBattery(guiGraphics, car.getBatteryPercentage());
@@ -106,7 +106,7 @@ public class GuiCar extends ScreenBase<ContainerCar> {
         int scaled = (int) (72F * percent / 100D);
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CAR_GUI_TEXTURE, i + 8, j + 20, 176, 0, scaled, 10, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, CAR_GUI_TEXTURE, i + 8, j + 20, 176, 0, scaled, 10, 256, 256);
     }
 
     public void drawDamage(GuiGraphicsExtractor guiGraphics, float percent) {
@@ -114,7 +114,7 @@ public class GuiCar extends ScreenBase<ContainerCar> {
         int scaled = (int) (72F * percent / 100D);
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CAR_GUI_TEXTURE, i + 8, j + 46, 176, 10, scaled, 10, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, CAR_GUI_TEXTURE, i + 8, j + 46, 176, 10, scaled, 10, 256, 256);
     }
 
     public void drawTemp(GuiGraphicsExtractor guiGraphics, float percent) {
@@ -122,7 +122,7 @@ public class GuiCar extends ScreenBase<ContainerCar> {
         int scaled = (int) (72F * percent);
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CAR_GUI_TEXTURE, i + 96, j + 46, 176, 30, scaled, 10, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, CAR_GUI_TEXTURE, i + 96, j + 46, 176, 30, scaled, 10, 256, 256);
     }
 
     public void drawBattery(GuiGraphicsExtractor guiGraphics, float percent) {
@@ -130,7 +130,7 @@ public class GuiCar extends ScreenBase<ContainerCar> {
         int scaled = (int) (72F * percent);
         int i = this.leftPos;
         int j = this.topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CAR_GUI_TEXTURE, i + 96, j + 20, 176, 20, scaled, 10, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, CAR_GUI_TEXTURE, i + 96, j + 20, 176, 20, scaled, 10, 256, 256);
     }
 
 }

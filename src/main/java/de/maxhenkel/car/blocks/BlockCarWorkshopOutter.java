@@ -11,7 +11,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -26,7 +26,7 @@ public class BlockCarWorkshopOutter extends BlockBase {
     public static final IntegerProperty POSITION = IntegerProperty.create("position", 0, 8);
 
     public BlockCarWorkshopOutter(Properties properties) {
-        super(properties.mapColor(MapColor.COLOR_GRAY).strength(3F).sound(SoundType.METAL));
+        super(properties.mapColor(MapColor.COLOR_GRAY).strength(3F).sound(BlockSoundSets.METAL));
 
         this.registerDefaultState(stateDefinition.any().setValue(POSITION, 0));
     }

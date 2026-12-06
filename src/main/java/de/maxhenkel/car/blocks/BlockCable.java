@@ -10,6 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -38,7 +39,7 @@ public class BlockCable extends BlockBase implements EntityBlock, SimpleWaterlog
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     protected BlockCable(Properties properties) {
-        super(properties.mapColor(MapColor.COLOR_GRAY).strength(0.25F).sound(SoundType.WOOL));
+        super(properties.mapColor(MapColor.COLOR_GRAY).strength(0.25F).sound(BlockSoundSets.WOOL));
 
         registerDefaultState(stateDefinition.any()
                 .setValue(UP, false)
@@ -176,7 +177,7 @@ public class BlockCable extends BlockBase implements EntityBlock, SimpleWaterlog
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

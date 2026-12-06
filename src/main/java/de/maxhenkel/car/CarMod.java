@@ -26,6 +26,7 @@ import de.maxhenkel.corelib.dataserializers.DataSerializerItemList;
 import de.maxhenkel.tools.EntityTools;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
@@ -59,6 +60,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
@@ -116,8 +118,8 @@ public class CarMod {
     public static final DeferredHolder<VillagerProfession, VillagerProfession> VILLAGER_PROFESSION_GAS_STATION_ATTENDANT = VILLAGER_PROFESSION_REGISTER.register("gas_station_attendant", () ->
             new VillagerProfession(
                     Component.translatable("entity.minecraft.villager.car.gas_station_attendant"),
-                    poi -> poi.is(POINT_OF_INTEREST_TYPE_GAS_STATION_ATTENDANT.getKey()),
-                    poi -> poi.is(POINT_OF_INTEREST_TYPE_GAS_STATION_ATTENDANT.getKey()),
+                    poi -> poi.is(POINT_OF_INTEREST_TYPE_GAS_STATION_ATTENDANT.key()),
+                    poi -> poi.is(POINT_OF_INTEREST_TYPE_GAS_STATION_ATTENDANT.key()),
                     ImmutableSet.of(),
                     ImmutableSet.of(),
                     ModSounds.GAS_STATION_ATTENDANT.get(),
@@ -334,11 +336,15 @@ public class CarMod {
 
     @SubscribeEvent
     static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerFluidType(ModFluids.BIO_DIESEL_TYPE.get().getExtensions(), ModFluids.BIO_DIESEL_TYPE.get());
-        event.registerFluidType(ModFluids.CANOLA_OIL_TYPE.get().getExtensions(), ModFluids.CANOLA_OIL_TYPE.get());
-        event.registerFluidType(ModFluids.METHANOL_TYPE.get().getExtensions(), ModFluids.METHANOL_TYPE.get());
-        event.registerFluidType(ModFluids.GLYCERIN_TYPE.get().getExtensions(), ModFluids.GLYCERIN_TYPE.get());
-        event.registerFluidType(ModFluids.CANOLA_METHANOL_MIX_TYPE.get().getExtensions(), ModFluids.CANOLA_METHANOL_MIX_TYPE.get());
+        IClientFluidExtensions extensions = new IClientFluidExtensions() {
+            private static final Identifier UNDERWATER_LOCATION = Identifier.withDefaultNamespace("textures/misc/underwater.png");
+
+            @Override
+            public Identifier getRenderOverlayTexture(Minecraft minecraft) {
+                return UNDERWATER_LOCATION;
+            }
+        };
+        event.registerFluidType(extensions, ModFluids.BIO_DIESEL.get(), ModFluids.CANOLA_OIL.get(), ModFluids.METHANOL.get(), ModFluids.GLYCERIN.get(), ModFluids.CANOLA_METHANOL_MIX.get());
     }
 
     @SubscribeEvent

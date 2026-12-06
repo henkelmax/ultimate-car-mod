@@ -19,7 +19,7 @@ public class DataProviderFluidExtractor implements IServerDataProvider<BlockAcce
         TileEntityFluidExtractor extractor = (TileEntityFluidExtractor) blockAccessor.getBlockEntity();
         Fluid filter = extractor.getFilterFluid();
         if (filter != null) {
-            compoundTag.putString("filter", extractor.getFilterFluid().getFluidType().getDescriptionId());
+            compoundTag.putString("filter", extractor.getFilterFluid().getDescriptionId());
         }
     }
 

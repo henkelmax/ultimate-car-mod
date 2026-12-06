@@ -9,7 +9,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -29,7 +29,7 @@ public class BlockCanolaCrop extends CropBlock {
             Block.box(0.0D, 0.0D, 0.0D, 16.0D, 13.0D, 16.0D)};
 
     public BlockCanolaCrop(Properties properties) {
-        super(properties.mapColor(MapColor.PLANT).noCollision().randomTicks().strength(0F).sound(SoundType.CROP));
+        super(properties.mapColor(MapColor.PLANT).noCollision().randomTicks().strength(0F).sound(BlockSoundSets.CROP));
     }
 
     public IntegerProperty getAgeProperty() {

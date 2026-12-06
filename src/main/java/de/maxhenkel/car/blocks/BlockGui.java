@@ -2,6 +2,7 @@ package de.maxhenkel.car.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -27,8 +29,8 @@ public abstract class BlockGui<T extends BlockEntity> extends BlockBase implemen
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
-    protected BlockGui(Properties properties, SoundType soundType, float hardness, float resistance) {
-        this(properties.mapColor(MapColor.METAL).strength(hardness, resistance).sound(soundType));
+    protected BlockGui(Properties properties, ResourceKey<BlockSoundSet> blockSoundSet, float hardness, float resistance) {
+        this(properties.mapColor(MapColor.METAL).strength(hardness, resistance).sound(blockSoundSet));
     }
 
     protected BlockGui(Properties properties) {

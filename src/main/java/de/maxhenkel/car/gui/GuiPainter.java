@@ -16,8 +16,8 @@ public class GuiPainter extends ScreenBase<ContainerPainter> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
         guiGraphics.text(font, Component.translatable("gui.painter").getVisualOrderText(), 8, 6, FONT_COLOR, false);
     }
 

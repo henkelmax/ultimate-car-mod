@@ -14,7 +14,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -29,7 +29,7 @@ import javax.annotation.Nullable;
 public class BlockTank extends BlockBase implements EntityBlock {
 
     protected BlockTank(Properties properties) {
-        super(properties.mapColor(MapColor.METAL).strength(0.5F).sound(SoundType.GLASS).noOcclusion());
+        super(properties.mapColor(MapColor.METAL).strength(0.5F).sound(BlockSoundSets.GLASS).noOcclusion());
     }
 
     @Nullable
