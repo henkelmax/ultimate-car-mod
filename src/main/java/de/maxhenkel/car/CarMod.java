@@ -344,7 +344,14 @@ public class CarMod {
                 return UNDERWATER_LOCATION;
             }
         };
-        event.registerFluidType(extensions, ModFluids.BIO_DIESEL.get(), ModFluids.CANOLA_OIL.get(), ModFluids.METHANOL.get(), ModFluids.GLYCERIN.get(), ModFluids.CANOLA_METHANOL_MIX.get());
+        event.registerFluid(
+                extensions,
+                ModFluids.BIO_DIESEL.get(),
+                ModFluids.CANOLA_OIL.get(),
+                ModFluids.METHANOL.get(),
+                ModFluids.GLYCERIN.get(),
+                ModFluids.CANOLA_METHANOL_MIX.get()
+        );
     }
 
     @SubscribeEvent
